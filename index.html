@@ -139,7 +139,7 @@
 /* ============ 激活码（Base64 分段，避免明文一眼可见） ============
    想改激活码：打开浏览器控制台执行 btoa('你的新码')，
    然后把字符串分 2~3 片填回 CODE_CHUNKS 即可。 */
-const CODE_CHUNKS = ["WElO","TEky","MDI","2"];
+const CODE_CHUNKS = ["NjY2", "RUZV", "SEk="];
 function getActiveCode(){
   try{
     return atob(CODE_CHUNKS.join(''));
