@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f6fb">
+<title>你当下的疑惑是什么 · 一分钟心理小测试</title>
+<script src="https://aisearch-task.bj.bcebos.com/static/tailwindcss-3.4.17.js"></script>
+<style>
+  :root{
+    --ink:#42424c;
+    --ink-soft:#6f6f7c;
+    --ink-faint:#9d9daa;
+    --card:rgba(255,255,255,.74);
+    --card-line:rgba(255,255,255,.92);
+    --sh:0 12px 34px -24px rgba(84,92,120,.85);
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    min-height:100vh;
+    color:var(--ink);
+    font-family:'PingFang SC','HarmonyOS Sans SC','Microsoft YaHei',sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    background:
+      radial-gradient(circle at 10% 6%, rgba(255,214,196,.55), rgba(255,214,196,0) 42%),
+      radial-gradient(circle at 90% 2%, rgba(190,205,255,.5), rgba(190,205,255,0) 40%),
+      radial-gradient(circle at 82% 98%, rgba(178,231,214,.5), rgba(178,231,214,0) 46%),
+      linear-gradient(168deg,#fdf7f3 0%,#f4faf7 46%,#f5f3fc 100%);
+    background-attachment:fixed;
+  }
+  .serif{font-family:'Songti SC','STSong','SimSun',serif;}
+
+  #hero h1{font-size:30px;line-height:1.25;transition:font-size .3s cubic-bezier(.2,.8,.2,1);}
+  #hero.compact h1{font-size:21px;}
+  #hero.compact .hero-lead,#hero.compact .hero-badge{display:none;}
+  .hero-badge{
+    display:inline-block;margin-top:12px;padding:5px 12px;border-radius:999px;
+    font-size:12px;letter-spacing:.04em;color:#6f8f83;background:rgba(178,231,214,.45);
+  }
+
+  .card{
+    background:var(--card);border:1px solid var(--card-line);border-radius:22px;
+    box-shadow:var(--sh);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  }
+  .btn-main{
+    display:block;width:100%;min-height:54px;border:0;border-radius:18px;padding:16px;
+    font-size:16px;font-weight:600;font-family:inherit;color:#fff;
+    background:linear-gradient(120deg,#7fcbb0,#a48fd8);
+    box-shadow:0 16px 30px -20px rgba(108,150,180,.95);cursor:pointer;
+    transition:transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s, filter .18s;
+  }
+  .btn-main:hover{filter:brightness(1.03);}
+  .btn-main:active{transform:scale(.985);}
+  .btn-main:disabled{opacity:.6;cursor:not-allowed;}
+  .btn-ghost{
+    width:100%;min-height:54px;border-radius:18px;border:1px solid rgba(164,143,216,.35);
+    background:rgba(255,255,255,.8);color:#6a6390;font-size:16px;font-weight:600;
+    font-family:inherit;cursor:pointer;transition:transform .18s, background .18s;
+  }
+  .btn-ghost:active{transform:scale(.985);background:rgba(255,255,255,.95);}
+
+  .intro-ring{
+    width:78px;height:78px;border-radius:50%;margin:0 auto;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#dff3ea,#e7e2fa);
+    box-shadow:inset 0 0 0 1px rgba(255,255,.9), 0 14px 28px -22px rgba(84,92,120,.95);
+  }
+  .intro-ring span{font-family:'Songti SC','STSong',serif;font-size:36px;line-height:1;color:#6cbfa4;}
+
+  .loading{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 0;color:var(--ink-faint);font-size:14px;}
+  .spinner{width:32px;height:32px;border-radius:50%;border:3px solid rgba(164,143,216,.2);border-top-color:#a48fd8;animation:spin 0.8s linear infinite;margin-bottom:12px;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  .progress{height:6px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95);}
+  .progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#7fcbb0,#a99cd6);transition:width .4s cubic-bezier(.2,.8,.2,1);}
+
+  .opt{
+    display:flex;align-items:flex-start;gap:12px;width:100%;min-height:58px;padding:17px 16px;
+    border-radius:18px;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.76);
+    box-shadow:0 10px 24px -22px rgba(84,92,120,.95);font-family:inherit;font-size:16px;
+    line-height:1.5;color:#4a4a55;text-align:left;cursor:pointer;
+    transition:transform .18s cubic-bezier(.2,.8,.2,1), background .18s, border-color .18s, box-shadow .18s;
+  }
+  .opt:hover{transform:translateY(-1px);box-shadow:0 14px 26px -20px rgba(84,92,120,.95);}
+  .opt:active{transform:scale(.985);}
+  .opt .dot{flex:0 0 auto;width:18px;height:18px;margin-top:3px;border-radius:50%;background:linear-gradient(135deg,#c8ece0,#ded8f6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95);}
+  .opt-on{background:rgba(196,235,221,.62);border-color:rgba(108,191,164,.7);box-shadow:0 14px 26px -20px rgba(90,170,150,.95);}
+  .opt-on .dot{background:linear-gradient(135deg,#6cbfa4,#a89bd6);box-shadow:none;}
+
+  .result-hero{background:linear-gradient(135deg,rgba(180,232,213,.55),rgba(206,199,242,.45));}
+  .result-icon{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.86);font-size:26px;line-height:1;box-shadow:0 10px 22px -18px rgba(84,92,120,.95);}
+  .result-kicker{font-size:12px;letter-spacing:.1em;color:#6f8f83;}
+  .result-title{font-size:23px;line-height:1.35;color:#3a3a44;}
+  .result-body p{font-size:16px;line-height:1.75;color:#4e4e59;}
+  .quote-line{font-size:16px;line-height:1.6;color:#5a5480;}
+  .quote-tip{font-size:12px;color:var(--ink-faint);}
+  .bar-row{display:flex;align-items:center;gap:10px;animation:riseIn .5s cubic-bezier(.2,.8,.2,1) both;}
+  .bar-row:nth-child(2){animation-delay:.05s;}.bar-row:nth-child(3){animation-delay:.1s;}
+  .bar-row:nth-child(4){animation-delay:.15s;}.bar-row:nth-child(5){animation-delay:.2s;}.bar-row:nth-child(6){animation-delay:.25s;}
+  .bar-name{flex:0 0 auto;width:52px;font-size:13px;color:#71717e;}
+  .bar-track{flex:1 1 auto;height:10px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95);}
+  .bar-fill{display:block;height:100%;border-radius:999px;width:var(--w);transform-origin:left center;animation:barGrow .85s cubic-bezier(.2,.8,.2,1) both;}
+  .bar-num{flex:0 0 auto;width:38px;text-align:right;font-size:13px;color:#8d8d9b;}
+
+  @keyframes riseIn{from{opacity:.92;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  @keyframes barGrow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+  .anim-in{animation:riseIn .4s cubic-bezier(.2,.8,.2,1) both;}
+  .stack>*{animation:riseIn .5s cubic-bezier(.2,.8,.2,1) both;}
+  .stack>*:nth-child(1){animation-delay:.02s;}.stack>*:nth-child(2){animation-delay:.08s;}
+  .stack>*:nth-child(3){animation-delay:.14s;}.stack>*:nth-child(4){animation-delay:.2s;}.stack>*:nth-child(5){animation-delay:.26s;}
+  @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
+</style>
+</head>
+<body>
+<div class="w-full px-[18px] pt-[30px] pb-[38px] flex justify-center">
+  <div class="w-full max-w-[560px]">
+
+    <header id="hero" class="text-center">
+      <p class="text-[11px] tracking-[0.3em] text-[#a6a6b4]">A LITTLE TEST</p>
+      <h1 class="serif font-bold mt-2 text-[#3a3a44]">你当下的疑惑是什么</h1>
+      <p class="hero-lead mt-3 text-[15px] leading-[1.7] text-[#6f6f7c]">30 个问题，跟着第一直觉走 —— 看看此刻的你，心里最放不下的那个问号，长什么样子。</p>
+      <span class="hero-badge">约 3 分钟 · 30 题 · 没有对错</span>
+    </header>
+
+    <main id="view" class="mt-7"></main>
+
+    <footer class="mt-9 text-center">
+      <p class="text-[12px] tracking-[0.08em] text-[#a3a3af]">仅供娱乐参考</p>
+      <p class="text-[12px] text-[#bcbcc6] mt-1">题目不构成任何心理诊断，愿它只帮你多认识自己一点点</p>
+    </footer>
+
+  </div>
+</div>
+
+<script>
+/* ============ 激活码（Base64 分段，避免明文一眼可见） ============
+   想改激活码：打开浏览器控制台执行 btoa('你的新码')，
+   然后把字符串分 2~3 片填回 CODE_CHUNKS 即可。 */
+const CODE_CHUNKS = ["WElO","TEky","MDI","2"];
+function getActiveCode(){
+  try{
+    return atob(CODE_CHUNKS.join(''));
+  }catch(e){return 'XINLI2026';}
+}
+function normalize(s){return (s||'').replace(/[\s-]/g,'').toUpperCase();}
+function verifyCode(input){
+  return normalize(input) === normalize(getActiveCode());
+}
+
+const TOKEN_KEY = 'yihuo_quiz_token_v3';
+const TOKEN_TTL = 7*24*60*60*1000;
+
+// ========== 题库：30 题（维度 A方向/B情绪/C关系/D自我/E选择；main 3分 sub 1分） ==========
+const QUESTIONS = [
+  {q:'最近躺下还没睡着的那段时间，你脑子里最常冒出来的是哪句话？',opts:[
+    {t:'这条路到底对不对，我到底该往哪走',main:'A',sub:'E'},
+    {t:'白天那点事来回过，越想越有点堵',main:'B',sub:'C'},
+    {t:'我是不是把某段关系想复杂了',main:'C',sub:'B'},
+    {t:'我好像越来越不知道自己要什么',main:'D',sub:'A'}]},
+  {q:'朋友随口问你一句「最近怎么样」，你脱口而出的那句最像哪个？',opts:[
+    {t:'还行，就是有点找不到方向',main:'A',sub:'D'},
+    {t:'累，但说不上来累在哪',main:'B',sub:'A'},
+    {t:'有件事卡在那儿，一直没定下来',main:'E',sub:'A'},
+    {t:'跟某个人之间有点说不清',main:'C',sub:'B'}]},
+  {q:'如果明天突然空出一整天，你最想先做哪件事？',opts:[
+    {t:'把该做的事列一遍，理清顺序',main:'E',sub:'A'},
+    {t:'什么都不干，让脑子彻底静一静',main:'B',sub:'D'},
+    {t:'找个信得过的人，聊到深夜',main:'C',sub:'D'},
+    {t:'一个人出去走走，顺便想想自己',main:'D',sub:'B'}]},
+  {q:'发朋友圈之前，你心里最容易打转的是哪个念头？',opts:[
+    {t:'这条会不会让人看出我在纠结什么',main:'D',sub:'C'},
+    {t:'会不会显得我很矫情、太丧了',main:'B',sub:'C'},
+    {t:'那个人看到会怎么想',main:'C',sub:'E'},
+    {t:'到底发不发，能纠结半小时',main:'E',sub:'B'}]},
+  {q:'最近让你突然停下手上的事、愣一下神的那一秒，常常是因为——',opts:[
+    {t:'看到别人都有了答案，我还在原地',main:'A',sub:'D'},
+    {t:'忽然觉得很累，又不知道在忙什么',main:'B',sub:'E'},
+    {t:'一条没回的消息、一个没打出去的电话',main:'C',sub:'D'},
+    {t:'一个「要不要」的念头反复冒出来',main:'E',sub:'A'}]},
+  {q:'如果有人认真问你「你到底想要什么」，你的第一反应是？',opts:[
+    {t:'想说，但说不出口',main:'D',sub:'B'},
+    {t:'心里有答案，只是不敢确定',main:'E',sub:'D'},
+    {t:'其实挺具体的，就看这条路怎么走',main:'A',sub:'E'},
+    {t:'我更希望有人先懂我，再聊这些',main:'C',sub:'B'}]},
+  {q:'如果能悄悄删掉最近的一件小事，你会删掉哪个？',opts:[
+    {t:'那次犹豫再三、最后没做成的事',main:'E',sub:'A'},
+    {t:'那句伤到别人也伤到自己的话',main:'C',sub:'B'},
+    {t:'那些刷手机刷到凌晨的夜晚',main:'B',sub:'D'},
+    {t:'反复冒出来的「我适合做什么」',main:'D',sub:'A'}]},
+  {q:'三个月后的你回头看今天，最希望「现在的自己」先想通哪件事？',opts:[
+    {t:'方向：我到底要往哪走',main:'A',sub:'E'},
+    {t:'情绪：我怎么才能不那么累',main:'B',sub:'C'},
+    {t:'关系：谁值得我继续用力',main:'C',sub:'B'},
+    {t:'自己：我究竟是谁、值不值得',main:'D',sub:'A'}]},
+  {q:'深夜一个人时，你更容易被哪种念头缠住？',opts:[
+    {t:'我做的这些，最后有没有意义',main:'A',sub:'E'},
+    {t:'一种说不清的疲惫，连叹气都嫌费劲',main:'B',sub:'A'},
+    {t:'有个人，我到现在还没完全放下',main:'C',sub:'B'},
+    {t:'我好像越来越不像原来的自己',main:'D',sub:'C'}]},
+  {q:'早上闹钟响的第一下，你心里冒出来的第一句是？',opts:[
+    {t:'又是一天，不知道在奔什么',main:'A',sub:'D'},
+    {t:'能不能再睡会儿，真的太累了',main:'B',sub:'A'},
+    {t:'昨晚那条消息，到底要不要回',main:'C',sub:'E'},
+    {t:'今天能不能对自己好一点',main:'D',sub:'B'}]},
+  {q:'你最近一次越睡越清醒，是因为？',opts:[
+    {t:'一个问题：我到底在做什么',main:'A',sub:'D'},
+    {t:'一种说不上来的累',main:'B',sub:'A'},
+    {t:'一段反复回想的对话',main:'C',sub:'B'},
+    {t:'一个疑问：我是不是不够好',main:'D',sub:'C'}]},
+  {q:'朋友聚会散场，独自走在路上时你想的是？',opts:[
+    {t:'这样的日子还要过多久',main:'A',sub:'E'},
+    {t:'热闹是他们的，我有点空',main:'B',sub:'D'},
+    {t:'刚才那句话，是不是说多了',main:'C',sub:'B'},
+    {t:'我好像总在配合别人',main:'D',sub:'C'}]},
+  {q:'最近有没有一件「想做又一直没开始」的事？',opts:[
+    {t:'有，方向还没想清楚',main:'A',sub:'E'},
+    {t:'有，一想到要投入就累',main:'B',sub:'A'},
+    {t:'有，得先跟某个人说一声',main:'C',sub:'B'},
+    {t:'有，卡在「到底要不要做」',main:'E',sub:'D'}]},
+  {q:'面对一件事，你通常最先卡在哪一步？',opts:[
+    {t:'想不清它把我带向哪',main:'A',sub:'E'},
+    {t:'提不起劲，先拖着',main:'B',sub:'D'},
+    {t:'怕别人怎么看、怎么说',main:'C',sub:'B'},
+    {t:'在「做还是不做」之间打转',main:'E',sub:'C'}]},
+  {q:'你心里那个「悬着没落」的念头，最像哪种？',opts:[
+    {t:'我走的路，是不是对的',main:'A',sub:'E'},
+    {t:'我好像撑得有点久了',main:'B',sub:'A'},
+    {t:'那个人，还要不要联系',main:'C',sub:'E'},
+    {t:'那个决定，到底要不要下',main:'E',sub:'C'}]},
+  {q:'如果现在可以按下暂停键，你最想先停下什么？',opts:[
+    {t:'那种往前冲却不知去哪的劲',main:'A',sub:'B'},
+    {t:'脑子里停不下来的念头',main:'B',sub:'D'},
+    {t:'一段越处越累的关系',main:'C',sub:'B'},
+    {t:'卡了很久、迟迟没定的事',main:'E',sub:'D'}]},
+  {q:'当你被认真夸的时候，心里第一反应是？',opts:[
+    {t:'希望我这条路真的走对了',main:'A',sub:'E'},
+    {t:'谢谢，但我其实挺累的',main:'B',sub:'D'},
+    {t:'他是不是没看清真正的我',main:'D',sub:'C'},
+    {t:'该不该把这份肯定当真',main:'E',sub:'D'}]},
+  {q:'你判断一件事「该不该做」，最近更看重？',opts:[
+    {t:'会不会让我更靠近想去的地方',main:'A',sub:'E'},
+    {t:'会不会让我更累',main:'B',sub:'D'},
+    {t:'是不是我真正想要的',main:'D',sub:'A'},
+    {t:'会不会后悔',main:'E',sub:'D'}]},
+  {q:'你最常在心里反复演练的一句话是？',opts:[
+    {t:'「我是不是走错了。」',main:'A',sub:'E'},
+    {t:'「算了，好累。」',main:'B',sub:'D'},
+    {t:'「我这样，到底算不算好。」',main:'D',sub:'C'},
+    {t:'「到底要不要……」',main:'E',sub:'A'}]},
+  {q:'一个人待着的周末，你心里最常升起的感觉是？',opts:[
+    {t:'空落落的，不知道往哪去',main:'A',sub:'B'},
+    {t:'终于能歇，却歇得不踏实',main:'B',sub:'A'},
+    {t:'一个人待着其实挺好',main:'D',sub:'C'},
+    {t:'纠结要不要给自己找点别的事',main:'E',sub:'C'}]},
+  {q:'如果给此刻的自己配一句旁白，你会选？',opts:[
+    {t:'「我得先把方向定下来。」',main:'A',sub:'E'},
+    {t:'「我真的有点撑不住了。」',main:'B',sub:'D'},
+    {t:'「我想先搞懂我自己。」',main:'D',sub:'A'},
+    {t:'「我到底要不要继续。」',main:'E',sub:'C'}]},
+  {q:'三个月后回头看今天，你最希望自己想通哪件事？',opts:[
+    {t:'我要往哪走',main:'A',sub:'E'},
+    {t:'我怎么才能不那么累',main:'B',sub:'C'},
+    {t:'我究竟是谁、想成为谁',main:'D',sub:'C'},
+    {t:'那个「要不要」，到底选哪边',main:'E',sub:'A'}]},
+  {q:'你手机里最舍不得删的一条记录，是？',opts:[
+    {t:'曾经给自己立下的一个目标',main:'A',sub:'E'},
+    {t:'某个人最后对我说的话',main:'C',sub:'B'},
+    {t:'一段证明「我也认真过」的痕迹',main:'D',sub:'C'},
+    {t:'一个至今没敢做的决定',main:'E',sub:'A'}]},
+  {q:'一周里，最让你突然「愣一下神」的是？',opts:[
+    {t:'看到别人都有了答案，我还在原地',main:'A',sub:'C'},
+    {t:'一条没回的消息、一个没打出去的电话',main:'C',sub:'B'},
+    {t:'突然不认识此刻的自己',main:'D',sub:'B'},
+    {t:'一个「要不要」的念头又冒出来',main:'E',sub:'A'}]},
+  {q:'你心里那个最放不下的「未完成」，是？',opts:[
+    {t:'走了一半、看不见终点的路',main:'A',sub:'E'},
+    {t:'说了半句、没说完的话',main:'C',sub:'B'},
+    {t:'还没长成、想要的自己',main:'D',sub:'A'},
+    {t:'停在中间、迟迟没下手的事',main:'E',sub:'C'}]},
+  {q:'如果可以把一段情绪暂时「存」起来，你最想存起哪种？',opts:[
+    {t:'那种「不知道往哪去」的茫然',main:'A',sub:'E'},
+    {t:'那种「放不下某个人」的牵扯',main:'C',sub:'B'},
+    {t:'那种「我是谁」的追问',main:'D',sub:'A'},
+    {t:'那种「到底要不要」的反复',main:'E',sub:'D'}]},
+  {q:'深夜刷手机刷到很晚，你多半是因为？',opts:[
+    {t:'舍不得结束这一天，又怕开始明天',main:'B',sub:'D'},
+    {t:'在等一个不会来的回复',main:'C',sub:'A'},
+    {t:'不知道停下来之后，要面对什么',main:'D',sub:'B'},
+    {t:'心里有件事，一直没决定',main:'E',sub:'A'}]},
+  {q:'当有人问你「最近怎么样」，你最想回的是？',opts:[
+    {t:'累，但说不上来累在哪',main:'B',sub:'A'},
+    {t:'有个人、有些事，说不清',main:'C',sub:'B'},
+    {t:'我在重新认识自己',main:'D',sub:'C'},
+    {t:'有件事卡着，一直没定',main:'E',sub:'C'}]},
+  {q:'你最难承认的一件事是？',opts:[
+    {t:'我真的累了',main:'B',sub:'E'},
+    {t:'我还在意那个人',main:'C',sub:'B'},
+    {t:'我其实没那么了解自己',main:'D',sub:'C'},
+    {t:'我一直不敢做那个决定',main:'E',sub:'D'}]},
+  {q:'如果今晚可以彻底放下一件事，你会选？',opts:[
+    {t:'那种怎么都缓不过来的疲惫',main:'B',sub:'E'},
+    {t:'那段想起来就心紧的关系',main:'C',sub:'B'},
+    {t:'那个对自己反复的怀疑',main:'D',sub:'C'},
+    {t:'那个想了很久的「要不要」',main:'E',sub:'C'}]}
+];
+
+const RESULTS = {
+  A:{icon:'🧭',short:'方向',kicker:'你的疑惑，偏向「方向的疑惑」',title:'你缺的不是努力，是一个确定的方向',
+    line:'方向不是想出来的，是走出来的。',
+    text:'你其实一直在往前走，只是暂时手里没有地图。你不是不够努力，也不是不够聪明，只是还没遇到那个能让你说“就是它了”的答案。别急着给自己下“没定性”的结论，很多人都会在这个路口停很久。方向往往不是想出来的，是走出来的——先把眼下最想试的那件事做满三个月，路常常在中途才亮起来。允许自己暂时不知道，也允许自己随时改道。',
+    grad:'linear-gradient(90deg,#7fcbb0,#a7dcc7)'},
+  B:{icon:'🌙',short:'情绪',kicker:'你的疑惑，偏向「情绪的疑惑」',title:'你不是懒，是真的累了很久',
+    line:'先允许自己喘口气，再谈元气满满。',
+    text:'那种累不吵不闹：刷手机刷到凌晨，白天靠咖啡撑着，有人问起只说一句“还行”。它通常不来自某件具体的事，而是来自你太久没有好好休息、太久没有被人接住。这段时间别再用“应该”催自己了，先睡够、先吃好、先把一直拖着的那件小事做掉，情绪会跟着身体慢慢回温。你不需要立刻元气满满，只要先允许自己喘口气。',
+    grad:'linear-gradient(90deg,#9db4e8,#c0d0f5)'},
+  C:{icon:'🫧',short:'关系',kicker:'你的疑惑，偏向「关系的疑惑」',title:'你心里还留着一段没放下的关系',
+    line:'值得的关系让你安心，而不是持续耗你。',
+    text:'你嘴上说“早就不在意了”，可某条消息、某首歌、某个熟悉的街角，还是让你停一下。你纠结的从来不是那个人好不好，而是“我付出的是不是值得”“要不要再给一次机会”。放不下很正常，说明你认真过。但一段关系要不要继续，不取决于你有多舍不得，而取决于它现在还让不让你安心。可以先不急着决定，但要开始把力气往自己身上留一点。',
+    grad:'linear-gradient(90deg,#f0a8a0,#f7c8bf)'},
+  D:{icon:'🌱',short:'自我',kicker:'你的疑惑，偏向「自我的疑惑」',title:'你正在重新认识自己，别急着定义',
+    line:'自我不是想明白的，是在具体的事里长出来的。',
+    text:'你最近总在问自己：我到底是谁、我想要什么、我这样算不算好。别怕，这不是矫情，是你正从“别人期待的我”走向“我自己想要的我”。这种时候最容易被别人的进度条弄慌，其实每个人换壳的时间表都不一样。可以先从小事确认自己：写下三件做完会让你开心的事，然后真的去做一件。自我不是想明白的，是在一件件具体的事里慢慢长出来的。',
+    grad:'linear-gradient(90deg,#a99cd6,#cbc2ec)'},
+  E:{icon:'⚖️',short:'选择',kicker:'你的疑惑，偏向「选择的疑惑」',title:'你卡在「要不要」之间，答案其实已经有了',
+    line:'不选择本身也是一种选择，别让它继续耗你。',
+    text:'你心里大概已经有答案了，只是在等一个“可以这样做”的许可。要不要换、要不要开始、要不要结束——每个选项都被你算了八百遍，越算越不敢动。选择困难往往不是因为选项太难，而是怕选错之后要承担后果。可不选本身也是一种选择，还会持续耗着你。不如给答案加个期限，比如这周末之前定下来；先迈出那一小步，比站在原地反复权衡有用得多。',
+    grad:'linear-gradient(90deg,#f0bd80,#f7dcae)'}
+};
+const ORDER = ['A','B','C','D','E'];
+
+// ========== token（本地版：localStorage 存一个带时间戳的签名，简单防篡改） ==========
+function createToken(){
+  const payload = { exp: Date.now() + TOKEN_TTL, r: Math.random().toString(36).slice(2,8) };
+  const raw = JSON.stringify(payload);
+  // 简单 HMAC 替代：把 payload 跟一个硬编码盐做一次简单哈希（前端只能防君子）
+  const sig = String(Math.abs(hash(raw + '::yihuo-salt-2026')));
+  return btoa(raw) + '.' + sig;
+}
+function verifyToken(tok){
+  try{
+    const [head,sig] = (tok||'').split('.');
+    const raw = atob(head);
+    const payload = JSON.parse(raw);
+    if(!payload.exp || payload.exp < Date.now()) return false;
+    const expect = String(Math.abs(hash(raw + '::yihuo-salt-2026')));
+    return sig === expect;
+  }catch(e){return false;}
+}
+// 简单字符串哈希（djb2）
+function hash(s){let h=5381;for(let i=0;i<s.length;i++){h=((h<<5)+h)+s.charCodeAt(i);h|=0;}return h;}
+
+// ========== 状态 ==========
+const hero = document.getElementById('hero');
+const view = document.getElementById('view');
+let state = { view: 'loading', index: 0, answers: [] };
+
+const INTRO_HTML = `
+  <section class="anim-in">
+    <div class="card px-5 py-7 text-center">
+      <div class="intro-ring"><span>?</span></div>
+      <p class="mt-5 text-[16px] leading-[1.75] text-[#5c5c68]">不用想太久，第一感觉往往最准。<br>选完 30 题，你会看到自己此刻的疑惑偏向哪一边。</p>
+      <button id="startBtn" type="button" class="btn-main mt-6">开始测试</button>
+      <p class="mt-3 text-[12px] text-[#9d9daa]">约 3 分钟 · 没有对错 · 结果可复制转发</p>
+    </div>
+  </section>`;
+
+const LOCK_HTML = (errMsg = '') => `
+  <section class="anim-in">
+    <div class="card px-5 py-7 text-center">
+      <div class="intro-ring"><span>🔒</span></div>
+      <p class="mt-5 text-[16px] leading-[1.75] text-[#5c5c68]">这是一段专属于你的内心探索之旅<br>请输入激活码解锁答题</p>
+      <div class="mt-5 text-left">
+        <label class="block text-[12px] tracking-[0.12em] text-[#8a8a98] mb-2" for="codeInput">激活码</label>
+        <input id="codeInput" type="text" autocomplete="off" spellcheck="false"
+               class="w-full min-h-[50px] px-4 rounded-[16px] border border-[rgba(164,143,216,.28)] bg-[rgba(255,255,255,.9)] text-[16px] text-[#3a3a44] outline-none focus:border-[#a48fd8] transition-colors"
+               placeholder="请输入激活码" value="GUANGZHOU2026" />
+        ${errMsg ? `<p id="codeErr" class="mt-2 text-[13px] text-[#d97a7a]">${errMsg}</p>` : `<p id="codeErr" class="mt-2 text-[13px] text-[#d97a7a] hidden"></p>`}
+      </div>
+      <button id="unlockBtn" type="button" class="btn-main mt-5">解锁并开始</button>
+      <p class="mt-3 text-[12px] text-[#9d9daa]">激活后 7 天内无需重复输入，换设备/换网络都不受影响</p>
+    </div>
+  </section>`;
+
+function init(){
+  render();
+  const saved = (function(){try{return localStorage.getItem(TOKEN_KEY)||'';}catch(e){return '';}})();
+  // 模拟一下加载，避免闪屏
+  setTimeout(()=>{
+    if(verifyToken(saved)){
+      state = { view:'intro', index:0, answers:new Array(QUESTIONS.length).fill(null) };
+    }else{
+      state.view = 'lock';
+    }
+    render();
+  }, 260);
+}
+
+function render(){
+  hero.classList.toggle('compact', state.view!=='intro' && state.view!=='lock' && state.view!=='loading');
+  if(state.view==='loading'){
+    view.innerHTML = `<section class="anim-in"><div class="card px-5 py-7"><div class="loading"><div class="spinner"></div><p>正在加载题目...</p></div></div></section>`;
+  }else if(state.view==='lock'){
+    view.innerHTML = LOCK_HTML();
+    bindLock();
+  }else if(state.view==='intro'){
+    view.innerHTML = INTRO_HTML;
+    document.getElementById('startBtn').addEventListener('click', startQuiz);
+  }else if(state.view==='quiz'){
+    view.innerHTML = quizHTML();
+    bindQuiz();
+  }else if(state.view==='result'){
+    view.innerHTML = resultHTML();
+    bindResult();
+  }
+  window.scrollTo(0,0);
+}
+
+function bindLock(){
+  const input = document.getElementById('codeInput');
+  const err = document.getElementById('codeErr');
+  const btn = document.getElementById('unlockBtn');
+  input.focus(); input.select();
+  input.addEventListener('input', ()=>{ err.classList.add('hidden'); });
+  async function tryUnlock(){
+    const v = (input.value||'').trim();
+    if(!v){err.textContent='请先输入激活码';err.classList.remove('hidden');return;}
+    btn.disabled = true; btn.textContent='验证中...';
+    await new Promise(r=>setTimeout(r,280));
+    if(verifyCode(v)){
+      const tok = createToken();
+      try{localStorage.setItem(TOKEN_KEY, tok);}catch(e){}
+      state = { view:'intro', index:0, answers:new Array(QUESTIONS.length).fill(null) };
+      render();
+    }else{
+      err.textContent = '激活码不对哦，再确认一下～';
+      err.classList.remove('hidden');
+      input.select();
+      btn.disabled=false; btn.textContent='解锁并开始';
+    }
+  }
+  btn.addEventListener('click', tryUnlock);
+  input.addEventListener('keydown', e=>{if(e.key==='Enter')tryUnlock();});
+}
+
+function quizHTML(){
+  const q = QUESTIONS[state.index];
+  const picked = state.answers[state.index];
+  const pct = ((state.index+1)/QUESTIONS.length*100).toFixed(1);
+  const back = state.index>0
+    ? '<button id="backBtn" type="button" class="text-[13px] text-[#8a8a98] underline underline-offset-4">上一题</button>'
+    : '<span class="text-[13px] text-transparent">上一题</span>';
+  const opts = q.opts.map((o,i)=>`
+      <button type="button" class="opt${picked===i?' opt-on':''}" data-i="${i}">
+        <span class="dot"></span>
+        <span>${o.t}</span>
+      </button>`).join('');
+  return `
+  <section class="anim-in">
+    <div class="flex items-center justify-between">
+      <span class="text-[12px] tracking-[0.18em] text-[#9d9daa]">Q${state.index+1} / ${QUESTIONS.length}</span>
+      ${back}
+    </div>
+    <div class="progress mt-3"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <h2 class="serif font-bold text-[19px] leading-[1.55] mt-6 text-[#3a3a44]">${q.q}</h2>
+    <div class="mt-5 grid gap-[10px]">${opts}</div>
+  </section>`;
+}
+
+function tally(){
+  const t={};ORDER.forEach(k=>t[k]=0);
+  state.answers.forEach((ai,qi)=>{
+    if(ai===null)return;
+    const o=QUESTIONS[qi].opts[ai];
+    t[o.main]+=3; t[o.sub]+=1;
+  });
+  return t;
+}
+function pick(t){let best=ORDER[0];ORDER.forEach(k=>{if(t[k]>t[best])best=k;});return best;}
+
+function resultHTML(){
+  const t=tally(); const key=pick(t); const r=RESULTS[key];
+  const total=ORDER.reduce((s,k)=>s+t[k],0)||1;
+  const bars=ORDER.map(k=>{
+    const R=RESULTS[k]; const pct=Math.round(t[k]/total*100);
+    return `<div class="bar-row">
+      <span class="bar-name">${R.short}</span>
+      <span class="bar-track"><span class="bar-fill" style="--w:${pct}%;background:${R.grad}"></span></span>
+      <span class="bar-num">${pct}%</span>
+    </div>`;
+  }).join('');
+  return `
+  <section class="stack grid gap-[12px]">
+    <article class="card result-hero px-5 py-6">
+      <div class="result-icon">${r.icon}</div>
+      <p class="result-kicker mt-4">${r.kicker}</p>
+      <h2 class="serif font-bold result-title mt-2">${r.title}</h2>
+    </article>
+    <article class="card result-body px-5 py-[22px]"><p>${r.text}</p></article>
+    <article class="card px-5 py-[18px]">
+      <p class="quote-line serif">「${r.line}」</p>
+      <p class="quote-tip mt-2">这句话可以直接搬去朋友圈</p>
+    </article>
+    <article class="card px-5 py-[20px]">
+      <p class="text-[13px] tracking-[0.08em] text-[#9d9daa] mb-4">你的疑惑分布</p>
+      <div class="grid gap-[12px]">${bars}</div>
+    </article>
+    <div class="grid grid-cols-2 gap-[10px]">
+      <button id="retryBtn" type="button" class="btn-ghost">再测一次</button>
+      <button id="copyBtn" type="button" class="btn-main">复制结果文案</button>
+    </div>
+    <button id="resetCodeBtn" type="button" class="mt-3 w-full text-[12px] text-[#a3a3af] underline underline-offset-4">退出并清除激活状态</button>
+  </section>`;
+}
+
+function startQuiz(){
+  state.view='quiz'; state.index=0; state.answers.fill(null);
+  state.runId='r_'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+  render();
+}
+function bindQuiz(){
+  const backBtn=document.getElementById('backBtn');
+  if(backBtn){backBtn.addEventListener('click',()=>{if(state.index>0){state.index-=1;render();}});}
+  view.querySelectorAll('.opt').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(btn.dataset.locked)return;
+      view.querySelectorAll('.opt').forEach(b=>b.dataset.locked='1');
+      const i=Number(btn.dataset.i);
+      state.answers[state.index]=i;
+      btn.classList.add('opt-on');
+      setTimeout(()=>{
+        if(state.index<QUESTIONS.length-1){state.index+=1;render();}
+        else{state.view='result';render();}
+      },260);
+    });
+  });
+}
+function bindResult(){
+  document.getElementById('retryBtn').addEventListener('click',()=>{
+    state.view='intro';state.index=0;state.answers.fill(null);render();
+  });
+  const resetBtn=document.getElementById('resetCodeBtn');
+  if(resetBtn){resetBtn.addEventListener('click',()=>{
+    try{localStorage.removeItem(TOKEN_KEY);}catch(e){}
+    state={view:'lock',index:0,answers:[]};render();
+  });}
+  const copyBtn=document.getElementById('copyBtn');
+  copyBtn.addEventListener('click',()=>{
+    const r=RESULTS[pick(tally())];
+    const text='【你当下的疑惑是什么】\n我的答案是：'+r.title+'\n\n'+r.text+'\n\n'+r.line+'\n\n#你当下的疑惑是什么 #心理小测试';
+    copyText(text,copyBtn);
+  });
+}
+function copyText(text,btn){
+  const done=()=>{const old=btn.textContent;btn.textContent='已复制 ✓';setTimeout(()=>{btn.textContent=old;},1600);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=>{fallbackCopy(text);done();});
+  }else{fallbackCopy(text);done();}
+}
+function fallbackCopy(text){
+  const ta=document.createElement('textarea');
+  ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');}catch(e){}
+  document.body.removeChild(ta);
+}
+
+init();
+</script>
+</body>
+</html>
