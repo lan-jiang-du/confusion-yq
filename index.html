@@ -136,16 +136,18 @@
 </div>
 
 <script>
-/* ============ 激活码（Base64 分段，避免明文一眼可见） ============
-   想改激活码：打开浏览器控制台执行 btoa('你的新码')，
-   然后把字符串分 2~3 片填回 CODE_CHUNKS 即可。 */
-const CODE_POOL_B64 = ["WyJZSC1RRDRGQlEiLCJZSC1WU0pTRkQi...(整段很长，省略)"];
+/* ============ 激活码池（每单发一个专属码，写在页内） ============
+   CODE_POOL_B64 = base64( JSON 数组 )，源码里不出现明文码。
+   发货：从「激活码清单.txt」里取一个没用过的码发给买家。
+   补码：运行 node 生成激活码.js 100，把新 Base64 整段替换下面这行。 */
+const CODE_POOL_B64 = "WyJZSC1RRDRGQlEiLCJZSC1WU0pTRkQiLCJZSC1EVUZYRTYiLCJZSC1GRDVDSjQiLCJZSC1YNkRDRzciLCJZSC1DV0syWU0iLCJZSC1YNUJSWTQiLCJZSC1HNzlRVkUiLCJZSC1KQUtaVTgiLCJZSC0yUTZGNEUiLCJZSC1BTVQ2WjQiLCJZSC1SMzhOOUoiLCJZSC1QV0hQUDgiLCJZSC00RFA0RzkiLCJZSC00TlBDTUMiLCJZSC1XOVFYM00iLCJZSC1CWkhCMzUiLCJZSC1VMlRIVDQiLCJZSC1QRkhOVUoiLCJZSC1DVDM0M0giLCJZSC1CSzlRTUgiLCJZSC1LWDI0VjMiLCJZSC1RS0dFSk0iLCJZSC1VTVdLWkYiLCJZSC1ZS1A0RDIiLCJZSC1EM1hNV1giLCJZSC0zUEVTR0oiLCJZSC0yRkRZSlMiLCJZSC0zOU5CREsiLCJZSC1aS1Y3QkYiLCJZSC03VllQNEMiLCJZSC1QR0pNU0MiLCJZSC1UV0JONEUiLCJZSC1ER1pBS0EiLCJZSC1FV0o0WVMiLCJZSC02WEM4S1UiLCJZSC01M05LS0UiLCJZSC1DVFlZSlQiLCJZSC1URTdHWEgiLCJZSC1XV1BKQ1EiLCJZSC1EN01UU0oiLCJZSC1HUDhDVVEiLCJZSC1XU0M2ODMiLCJZSC1GMzdCTlUiLCJZSC05VU1UWTkiLCJZSC1GRkIzUTkiLCJZSC05SDRGSFEiLCJZSC01TTU4R1IiLCJZSC1LQVJBWlYiLCJZSC1NTVpIQzUiLCJZSC1aQzMzRTIiLCJZSC1RUDgzN0EiLCJZSC02VFBUMkEiLCJZSC1ZS0FRVlYiLCJZSC01R01VNTQiLCJZSC1aNURONkciLCJZSC1CWjdQRzkiLCJZSC1RWUYzQUciLCJZSC1TTVdYWVoiLCJZSC1BREY1UEUiLCJZSC1XQkI0UTQiLCJZSC1ENTdFQlIiLCJZSC1TWkI1VEUiLCJZSC1NN0hCQzMiLCJZSC0yNVc4NEciLCJZSC05NEZHREUiLCJZSC02ODlOM0giLCJZSC1LTjNHOFIiLCJZSC1LSzUyS0siLCJZSC1IV1RWVDciLCJZSC1ZVVVGRDMiLCJZSC1ERTlNM0ciLCJZSC1VUlY2TU0iLCJZSC1UREpFS0YiLCJZSC1YUUNDSkgiLCJZSC02QlA0M00iLCJZSC1UWlRCUVgiLCJZSC1HN0FDVVAiLCJZSC1KN0o5OVkiLCJZSC1RQ1AyMkUiLCJZSC05TkZRMzciLCJZSC1ZN0VEUTciLCJZSC1SU0JEVE0iLCJZSC1ESERNRTkiLCJZSC1DQjIzTkgiLCJZSC1LWVBDWU4iLCJZSC1VRTVWWFMiLCJZSC1XOFVLWE4iLCJZSC1aUkFCRUMiLCJZSC1aNE1QTTYiLCJZSC0zUzg2UU4iLCJZSC1aSFpQVE4iLCJZSC1aOEJLV0UiLCJZSC05QUE2Q1kiLCJZSC1aMzlIVk4iLCJZSC1EV1Q1S0MiLCJZSC1VTkNLRk4iLCJZSC1FS0s3RFoiLCJZSC0yQjRHVlkiLCJZSC00QkpVVUYiXQ==";
 function getCodePool(){
   try{ return JSON.parse(atob(CODE_POOL_B64)); }catch(e){ return []; }
 }
+function normalize(s){return (s||'').replace(/[\s-]/g,'').toUpperCase();}
 function verifyCode(input){
- const v = normalize(input);
- return v.length > 0 && getCodePool().some(c => normalize(c) === v);
+  const v = normalize(input);
+  return v.length > 0 && getCodePool().some(c => normalize(c) === v);
 }
 
 const TOKEN_KEY = 'yihuo_quiz_token_v3';
@@ -359,7 +361,7 @@ const INTRO_HTML = `
   <section class="anim-in">
     <div class="card px-5 py-7 text-center">
       <div class="intro-ring"><span>?</span></div>
-      <p class="mt-5 text-[16px] leading-[1.75] text-[#5c5c68]">不用想太久，第一感觉往往最准。<br>选完 30 题，你会看到自己此刻的疑惑偏向哪一边。</p>
+      <p class="mt-5 text-[16px] leading-[1.75] text-[#5c5c68]">不用想太久，第一感觉往往最准。<br>选完 30 题，你会看到自己此刻的困惑偏向哪一边。</p>
       <button id="startBtn" type="button" class="btn-main mt-6">开始测试</button>
       <p class="mt-3 text-[12px] text-[#9d9daa]">约 3 分钟 · 没有对错 · 结果可复制转发</p>
     </div>
@@ -369,12 +371,12 @@ const LOCK_HTML = (errMsg = '') => `
   <section class="anim-in">
     <div class="card px-5 py-7 text-center">
       <div class="intro-ring"><span>🔒</span></div>
-      <p class="mt-5 text-[16px] leading-[1.75] text-[#5c5c68]">这是一段专属于你的内心探索之旅<br>感谢购买，请输入激活码解锁答题</p>
+      <p class="mt-5 text-[16px] leading-[1.75] text-[#5c5c68]">这是一段专属于你的内心探索之旅<br>请输入激活码解锁答题</p>
       <div class="mt-5 text-left">
         <label class="block text-[12px] tracking-[0.12em] text-[#8a8a98] mb-2" for="codeInput">激活码</label>
-        <input id="codeInput" type="text" autocomplete="off" spellcheck="false"
+        <input id="codeInput" type="text" autocomplete="one-time-code" spellcheck="false" name="unlock-code-noautofill"
                class="w-full min-h-[50px] px-4 rounded-[16px] border border-[rgba(164,143,216,.28)] bg-[rgba(255,255,255,.9)] text-[16px] text-[#3a3a44] outline-none focus:border-[#a48fd8] transition-colors"
-               placeholder="请输入你收到的激活码"/>
+               placeholder="请输入你收到的激活码" />
         ${errMsg ? `<p id="codeErr" class="mt-2 text-[13px] text-[#d97a7a]">${errMsg}</p>` : `<p id="codeErr" class="mt-2 text-[13px] text-[#d97a7a] hidden"></p>`}
       </div>
       <button id="unlockBtn" type="button" class="btn-main mt-5">解锁并开始</button>
@@ -420,6 +422,7 @@ function bindLock(){
   const input = document.getElementById('codeInput');
   const err = document.getElementById('codeErr');
   const btn = document.getElementById('unlockBtn');
+  input.value = '';            // 每次进入锁屏页强制清空，防浏览器自动填充残留
   input.focus(); input.select();
   input.addEventListener('input', ()=>{ err.classList.add('hidden'); });
   async function tryUnlock(){
@@ -502,7 +505,7 @@ function resultHTML(){
       <p class="quote-tip mt-2">这句话可以直接搬去朋友圈</p>
     </article>
     <article class="card px-5 py-[20px]">
-      <p class="text-[13px] tracking-[0.08em] text-[#9d9daa] mb-4">你的疑困分布</p>
+      <p class="text-[13px] tracking-[0.08em] text-[#9d9daa] mb-4">你的困惑分布</p>
       <div class="grid gap-[12px]">${bars}</div>
     </article>
     <div class="grid grid-cols-2 gap-[10px]">
@@ -547,7 +550,7 @@ function bindResult(){
   const copyBtn=document.getElementById('copyBtn');
   copyBtn.addEventListener('click',()=>{
     const r=RESULTS[pick(tally())];
-    const text='【你当下的疑惑是什么】\n我的答案是：'+r.title+'\n\n'+r.text+'\n\n'+r.line+'\n\n#你当下的疑惑是什么 #心理小测试';
+    const text='【你当下的困惑是什么】\n我的答案是：'+r.title+'\n\n'+r.text+'\n\n'+r.line+'\n\n#你当下的困惑是什么 #心理小测试';
     copyText(text,copyBtn);
   });
 }
