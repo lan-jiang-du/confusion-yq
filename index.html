@@ -374,7 +374,7 @@ const LOCK_HTML = (errMsg = '') => `
         <label class="block text-[12px] tracking-[0.12em] text-[#8a8a98] mb-2" for="codeInput">激活码</label>
         <input id="codeInput" type="text" autocomplete="off" spellcheck="false"
                class="w-full min-h-[50px] px-4 rounded-[16px] border border-[rgba(164,143,216,.28)] bg-[rgba(255,255,255,.9)] text-[16px] text-[#3a3a44] outline-none focus:border-[#a48fd8] transition-colors"
-               placeholder="请输入激活码" value="GUANGZHOU2026" />
+               placeholder="请输入你收到的激活码" value="GUANGZHOU2026" />
         ${errMsg ? `<p id="codeErr" class="mt-2 text-[13px] text-[#d97a7a]">${errMsg}</p>` : `<p id="codeErr" class="mt-2 text-[13px] text-[#d97a7a] hidden"></p>`}
       </div>
       <button id="unlockBtn" type="button" class="btn-main mt-5">解锁并开始</button>
